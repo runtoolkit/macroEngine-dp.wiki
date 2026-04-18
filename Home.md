@@ -2,7 +2,7 @@
 
 **Minecraft Java Edition 1.20.3 – 1.21.6+ | Multiplayer-Safe | Pure Datapack**
 
-> Current version: **v4.0.1** · Repository: [runtoolkit/macroEngine-dp](https://github.com/runtoolkit/macroEngine-dp)
+> Current version: **v4.0.2** · Repository: [runtoolkit/macroEngine-dp](https://github.com/runtoolkit/macroEngine-dp)
 
 ---
 
