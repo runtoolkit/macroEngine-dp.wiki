@@ -9,7 +9,7 @@
 Minecraft datapacks support an **overlay** system where version-specific files can override base files. macroEngine uses overlays to support Minecraft versions from 1.20.3 through the latest snapshots in a single ZIP.
 
 ```
-macroEngine-datapack/
+macroEngine-dp/
 ├── pack.mcmeta           ← defines overlays
 ├── data/                 ← base layer (always loaded)
 │   └── macro/

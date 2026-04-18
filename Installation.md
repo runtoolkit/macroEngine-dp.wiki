@@ -18,7 +18,7 @@
 
 ### 1. Download
 
-Download the latest release ZIP from the [Releases page](https://github.com/tickwarden/macroEngine-datapack/releases).
+Download the latest release ZIP from the [Releases page](https://github.com/runtoolkit/macroEngine-dp/releases).
 
 > ⚠️ **Only download from the official Releases page.** Third-party mirrors may contain modified files.
 
@@ -26,10 +26,10 @@ Download the latest release ZIP from the [Releases page](https://github.com/tick
 
 ```bash
 # Windows
-certutil -hashfile macroEngine-datapack.zip SHA256
+certutil -hashfile macroEngine-dp.zip SHA256
 
 # Linux / macOS
-sha256sum macroEngine-datapack.zip
+sha256sum macroEngine-dp.zip
 ```
 
 Compare the output against the SHA256 listed on the release page.
@@ -40,7 +40,7 @@ Compare the output against the SHA256 listed on the release page.
 server/
 └── world/
     └── datapacks/
-        └── macroEngine-datapack/   ← extract ZIP here (or place ZIP directly)
+        └── macroEngine-dp/   ← extract ZIP here (or place ZIP directly)
 ```
 
 > The ZIP root must contain `pack.mcmeta` and `data/` directly — no extra subfolder.
