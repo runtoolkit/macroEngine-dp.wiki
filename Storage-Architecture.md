@@ -83,9 +83,14 @@ macro:engine
 ├── dialog
 │   └── { DIALOG: "mypack:my_dialog" }
 │
-└── fibers
-    └── { fiber_id: {func:"mypack:step", state:{...}} }
+├── fibers
+│   └── { fiber_id: {func:"mypack:step", state:{...}} }
+│
+└── _dispatch                                 ← internal; written by dispatch sites
+    └── func: "namespace:path/to/function"   ← consumed by core/dispatch/exec
 ```
+
+> ⚠️ `macro:engine._dispatch` is **internal**. Do not read or write it from your own functions. It is overwritten on every dispatch call.
 
 ---
 
@@ -136,6 +141,47 @@ Common output fields:
 | `found` | `1b`/`0b` | player queries |
 | `string.result` | string | `lib/string/*` |
 | `inputs` | compound | `tools/utils/input_check` |
+
+---
+
+## Dispatch Internals
+
+AME centralises all callback dispatch behind a single gateway. This is relevant only if you are **extending AME** or implementing a custom overlay:
+
+```
+call site
+  └─ $data modify storage macro:engine _dispatch.func set value "$(func)"
+  └─ function #macro:internal/dispatch
+        └─ macro:core/dispatch/run          ← reads _dispatch from storage
+              └─ macro:core/dispatch/exec   ← THE ONLY $function $(func) in AME
+```
+
+**Override point:** Replace `#macro:internal/dispatch` in your overlay to intercept every callback dispatch — e.g. to validate namespaces, add audit logging, or sandbox untrusted packs:
+
+```json
+// mypack/data/macro/tags/function/internal/dispatch.json
+{
+  "replace": true,
+  "values": [
+    "mypack:dispatch/validate",
+    "macro:core/dispatch/run"
+  ]
+}
+```
+
+```mcfunction
+# mypack:dispatch/validate — runs BEFORE the actual function
+# macro:engine._dispatch.func is already set by the call site
+execute if data storage macro:engine _dispatch{func:"macro:"} run return 0
+execute if data storage macro:engine _dispatch{func:"mypack:"} run return 0
+# else: blocked — log and skip
+tellraw @a[tag=macro.admin] {"text":"[BLOCKED] Untrusted dispatch attempted.","color":"red"}
+```
+
+> The three intentional exceptions that do **not** use this gateway:
+> - `core/engine/call/execute_validated/run` — pre-validated; needs `with storage macro:input {}` pass-through.
+> - `api/cmd/other/multi_cmd/*` — list-based multi-command queue; excluded by design.
+> - `debug/tools/trigger/internal/exec_func` — constructs function path from `$(ns):$(path)`; admin-debug only.
 
 ---
 

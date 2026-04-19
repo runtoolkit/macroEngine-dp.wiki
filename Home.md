@@ -2,7 +2,7 @@
 
 **Minecraft Java Edition 1.20.3 – 1.21.6+ | Multiplayer-Safe | Pure Datapack**
 
-> Current version: **v4.0.2** · Repository: [runtoolkit/macroEngine-dp](https://github.com/runtoolkit/macroEngine-dp)
+> Current version: **v4.0.3** · Repository: [runtoolkit/macroEngine-dp](https://github.com/runtoolkit/macroEngine-dp)
 
 ---
 
@@ -68,6 +68,8 @@
 - `macro:engine` — persistent engine state (players, cooldowns, events, etc.)
 
 **Macro injection** — Lines starting with `$` and containing `$(var)` receive substituted values at runtime.
+
+**Dispatch gateway** — All internal callback dispatch (`$function $(func)`) is centralised behind `#macro:internal/dispatch` → `macro:core/dispatch/run`. Override this tag in your overlay to inject validation or audit logging without touching AME's call sites.
 
 **Overlays** — Version-specific overrides stacked on top of the base layer. The correct overlay is selected automatically by `pack_format`.
 

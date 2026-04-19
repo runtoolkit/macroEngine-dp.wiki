@@ -6,6 +6,23 @@ Full detailed changelog: [docs/CHANGELOG.md](https://github.com/runtoolkit/macro
 
 ---
 
+## v4.0.3 — 2026-04-19
+
+**Dispatch Safety Refactor** — All internal callback dispatch is now routed through a single auditable gateway.
+
+- **New module:** `macro:core/dispatch/` — central function dispatch hub.
+  - `core/dispatch/run` — reads `macro:engine._dispatch.func` from storage and invokes `exec`.
+  - `core/dispatch/exec` — the **only** file in AME that executes `$function $(func)`. Never call directly.
+- **New tag:** `#macro:internal/dispatch` → `["macro:core/dispatch/run"]`.
+  Override this tag in your own overlay/pack to inject validation or audit logging at the dispatch layer without touching call sites.
+- **Eliminated** all `$function $(func)` occurrences from 29 call sites across the codebase (fiber, hook, queue, schedule, repeat, once, logic/if\_\*, for\_each, geo, wand, trigger, uuid, region\_watch, tick channels) and replaced with the `_dispatch.func` write + tag call pattern.
+- **Mirrored** to all legacy overlays: `1_20_3`, `1_20_5`.
+- **Intentional exceptions** (unchanged): `multi_cmd/exec_func_macro` (list-based), `execute_validated/run` (pre-validated, needs `with storage macro:input {}`), `debug/tools/trigger/internal/exec_func` (two-part `$(ns):$(path)` construction).
+
+> **Pack authors:** the public API (`macro:input` / `macro:output`) is unchanged. This refactor is internal only.
+
+---
+
 ## v4.0.1 — 2026-04-13
 
 **Load Confirmation Gate** — `ame_load:load/confirm` / `yes` / `no` / `timeout`. Storage is never written until an admin confirms. Prevents silent data loss on `/reload`.
