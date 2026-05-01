@@ -1,4 +1,4 @@
-# Advanced Macro Engine (AME) · v4.0.4
+# Advanced Macro Engine (AME) · v4.0.5-pre1
 
 > A production-grade Minecraft Java Edition datapack framework providing a unified macro execution engine, event system, permission layer, and 80+ scripting utilities.
 
@@ -784,7 +784,7 @@ Dump specific subsystems:
 
 ## Changelog
 
-### v4.0.4
+### v4.0.5-pre1
 - Gate system extracted to `ame_load:gate/*` — separate from load gate
 - Dangerous commands (`ban`, `ban_ip`, disable) routed through 30-second gate
 - Sandbox guard added to all destructive `cmd/` functions
@@ -799,4 +799,4 @@ Dump specific subsystems:
 - `macro.dialog_load` scoreboard for dialog subsystem
 - 1.21.6 overlay (`1_21_6`) added
 - 26.1 overlay (`26_1`) added
-- Version bumped to v4.0.4 (pack_format 88 base, overlays to 101.1)
+- Version bumped to v4.0.5-pre1 (pack_format 88 base, overlays to 101.1)
