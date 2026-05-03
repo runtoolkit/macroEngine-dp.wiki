@@ -1,9 +1,9 @@
-# Advanced Macro Engine (AME) · v4.0.5-pre1
+# Advanced Macro Engine (AME) · v5.0.0
 
 > A production-grade Minecraft Java Edition datapack framework providing a unified macro execution engine, event system, permission layer, and 80+ scripting utilities.
 
 **Compatibility:** MC 1.20.3 – 26.1+ · `pack_format` 26 – 101.1  
-**Dependencies:** [StringLib](https://github.com/ToolkitMC/stringlib), [Lantern Load](https://github.com/LanternMC/load)
+**Dependencies:** [StringLib](https://github.com/ToolkitMC/stringlib), [Lantern Load](https://github.com/LanternMC/load), [PlayerAction](https://github.com/ICY105/PlayerAction)
 
 ---
 
